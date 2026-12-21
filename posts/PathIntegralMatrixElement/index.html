@@ -369,6 +369,7 @@ Z[J] &amp;= N^2 \int \mathcal{D}\phi \exp\left\{ - \int d^3 a\, d^3 b\, \phi(\ve
 &amp;\quad = -i\lambda \int d^4 z\, \bigg[ D_F(z-x_1) D_F(z-x_2) D_F(y_1-z) D_F(y_2-z) \\
 &amp;\qquad + \frac{1}{2} D_F(x_1-x_2) D_F(y_1-z) D_F(y_2-z) D_F(z-z) \\
 &amp;\qquad + \frac{1}{2} D_F(x_1-z) D_F(x_2-z) D_F(y_1-y_2) D_F(z-z) \\
+&amp;\qquad + \frac{1}{2} \Big( D_F(x_1-z) D_F(y_1-z) D_F(x_2-y_2) D_F(z-z) + ... \Big) \\
 &amp;\qquad + \frac{1}{8} \Big( D_F(x_1-x_2) D_F(y_1-y_2) + D_F(x_1-y_1) D_F(x_2-y_2) + D_F(x_1-y_2) D_F(x_2-y_1) \Big) \big(D_F(z-z)\big)^2 \bigg],
 \end{aligned}</span></p>
 <p>where the Feynman propagator is</p>
@@ -391,7 +392,8 @@ Z[J] &amp;= N^2 \int \mathcal{D}\phi \exp\left\{ - \int d^3 a\, d^3 b\, \phi(\ve
 </section>
 <section id="cancellation-of-the-disconnected-terms" class="level2">
 <h2 class="anchored" data-anchor-id="cancellation-of-the-disconnected-terms">Cancellation of the Disconnected Terms</h2>
-<p>To see this more clearly, examine the term with <span class="math inline">\frac{1}{2} D_F(x_1-x_2) D_F(y_1-z) D_F(y_2-z) D_F(z-z)</span>. This term in <span class="math inline">\text{II}</span> is:</p>
+<p>For simplicity, we will omit the self-energy scattering terms involving contractions like <span class="math inline">D_F(x_1-z) D_F(y_1-z) D_F(x_2-y_2) D_F(z-z)</span>.</p>
+<p>To see the cancellation more clearly, examine the term with <span class="math inline">\frac{1}{2} D_F(x_1-x_2) D_F(y_1-z) D_F(y_2-z) D_F(z-z)</span>. This term in <span class="math inline">\text{II}</span> is:</p>
 <p><span class="math display">\begin{aligned}
 \text{II}_{x_1-x_2, \text{conn-to-}z} &amp;= -i\lambda \cdot \frac{1}{2} \cdot 16\omega_{\vec{k}_1}\omega_{\vec{k}_2}\omega_{\vec{p}_1}\omega_{\vec{p}_2} \int d^3 x_1\, d^3 x_2\, d^3 y_1\, d^3 y_2\, e^{+i\vec{k}_1\cdot\vec{x}_1 + i\vec{k}_2\cdot\vec{x}_2 - i\vec{p}_1\cdot\vec{y}_1 - i\vec{p}_2\cdot\vec{y}_2} \\
 &amp;\quad \times \int d^4 z \int \frac{d^4 l_1}{(2\pi)^4} \frac{d^4 l_2}{(2\pi)^4} \frac{d^4 l_3}{(2\pi)^4} \frac{d^4 l_4}{(2\pi)^4} \frac{(+i)^4}{\prod_{j=1}^4 (l_j^2 - m^2 + i\varepsilon)} e^{-i l_1\cdot(x_1-x_2)} e^{-i l_2\cdot(y_1-z)} e^{-i l_3\cdot(y_2-z)}.
