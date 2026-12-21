@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Zhaose">
+<meta name="dcterms.date" content="2025-12-21">
+
+<title>Path-Integral to Matrix Elements in QFT – Zhaose’s Physics Notes</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../logo.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-09f72b6e0f8b2d51495ea3cc78268d61.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@latest/dist/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../styles.css">
+<meta property="og:title" content="Path-Integral to Matrix Elements in QFT – Zhaose’s Physics Notes">
+<meta property="og:description" content="Find all sorts of wired inspirations about physics here.">
+<meta property="og:site_name" content="Zhaose’s Physics Notes">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">Zhaose’s Physics Notes</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../links.html"> 
+<span class="menu-text">Friends</span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/zhaose233"> <i class="bi bi-github" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../index.xml"> <i class="bi bi-rss" role="img">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<header id="title-block-header" class="quarto-title-block default page-columns page-full">
+  <div class="quarto-title-banner page-columns page-full">
+    <div class="quarto-title column-body">
+      <h1 class="title">Path-Integral to Matrix Elements in QFT</h1>
+                                <div class="quarto-categories">
+                <div class="quarto-category">physics</div>
+                <div class="quarto-category">QFT</div>
+              </div>
+                  </div>
+  </div>
+    
+  
+  <div class="quarto-title-meta">
+
+      <div>
+      <div class="quarto-title-meta-heading">Author</div>
+      <div class="quarto-title-meta-contents">
+               <p>Zhaose </p>
+            </div>
+    </div>
+      
+      <div>
+      <div class="quarto-title-meta-heading">Published</div>
+      <div class="quarto-title-meta-contents">
+        <p class="date">December 21, 2025</p>
+      </div>
+    </div>
+    
+      
+    </div>
+    
+  
+  </header><div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#scalar-field-theory-in-the-schrodinger-representation" id="toc-scalar-field-theory-in-the-schrodinger-representation" class="nav-link active" data-scroll-target="#scalar-field-theory-in-the-schrodinger-representation">Scalar Field Theory in the Schrodinger Representation</a>
+  <ul class="collapse">
+  <li><a href="#operators" id="toc-operators" class="nav-link" data-scroll-target="#operators">Operators</a></li>
+  <li><a href="#vacuum-state-and-one-particle-state" id="toc-vacuum-state-and-one-particle-state" class="nav-link" data-scroll-target="#vacuum-state-and-one-particle-state">Vacuum State and One-Particle State</a></li>
+  <li><a href="#matrix-element-langle-0-hatphivecx-vecp-rangle" id="toc-matrix-element-langle-0-hatphivecx-vecp-rangle" class="nav-link" data-scroll-target="#matrix-element-langle-0-hatphivecx-vecp-rangle">Matrix Element <span class="math inline">\langle 0 | \hat{\phi}(\vec{x}) | \vec{p} \rangle</span></a></li>
+  </ul></li>
+  <li><a href="#to-2-scattering-in-phi4-theory" id="toc-to-2-scattering-in-phi4-theory" class="nav-link" data-scroll-target="#to-2-scattering-in-phi4-theory"><span class="math inline">2 \to 2</span> Scattering in <span class="math inline">\phi^4</span> Theory</a>
+  <ul class="collapse">
+  <li><a href="#two-particle-states" id="toc-two-particle-states" class="nav-link" data-scroll-target="#two-particle-states">Two-Particle States</a></li>
+  <li><a href="#connected-amplitude" id="toc-connected-amplitude" class="nav-link" data-scroll-target="#connected-amplitude">Connected Amplitude</a></li>
+  <li><a href="#cancellation-of-the-disconnected-terms" id="toc-cancellation-of-the-disconnected-terms" class="nav-link" data-scroll-target="#cancellation-of-the-disconnected-terms">Cancellation of the Disconnected Terms</a></li>
+  </ul></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content quarto-banner-title-block" id="quarto-document-content" tabindex="-1">
+
+
+
+
+
+<section id="scalar-field-theory-in-the-schrodinger-representation" class="level1">
+<h1>Scalar Field Theory in the Schrodinger Representation</h1>
+<section id="operators" class="level2">
+<h2 class="anchored" data-anchor-id="operators">Operators</h2>
+<p>Consider a scalar field theory with the action:</p>
+<p><span class="math display">S[\phi] = \int \left( \frac{1}{2} \partial_\mu \phi \partial^\mu \phi - \frac{1}{2} m^2 \phi^2 \right) d^4x.</span></p>
+<p>Define a basis according to <span class="math inline">\hat{\phi}(\vec{x})</span> as <span class="math inline">|\phi\rangle</span>:</p>
+<p><span class="math display">\hat{\phi}(\vec{x}) |\phi\rangle = \phi(\vec{x}) |\phi\rangle.</span></p>
+<p>One can imagine <span class="math inline">|\phi\rangle</span> as a set of states defined at every spatial coordinate with every possible field value, or equivalently write <span class="math inline">|\phi(\vec{x}) = a\rangle</span> as a basis.</p>
+<p>Then, the conjugate momentum operator is</p>
+<p><span class="math display">\hat{\pi}(\vec{x}) = -i \frac{\delta}{\delta \phi(\vec{x})},</span></p>
+<p>which is a direct analog of <span class="math inline">p_i = -i \frac{\partial}{\partial x_i}</span>.</p>
+<p>In terms of creation and annihilation operators with relativistic normalization <span class="math inline">[a(\vec{k}), a^\dagger(\vec{k}')] = (2\pi)^3 2\omega_{\vec{k}} \delta^3(\vec{k} - \vec{k}')</span>, the field operator at <span class="math inline">t = 0</span> is:</p>
+<p><span class="math display">\hat{\phi}(\vec{x}) = \int \frac{d^3 k}{(2\pi)^3} \frac{1}{2\omega_{\vec{k}}} \left( a(\vec{k}) e^{+i\vec{k}\cdot\vec{x}} + a^\dagger(\vec{k}) e^{-i\vec{k}\cdot\vec{x}} \right).</span></p>
+<p>Solving for the creation and annihilation operators, one finds:</p>
+<p><span class="math display">\hat{a}(\vec{k}) = \int d^3 x\, e^{-i\vec{k}\cdot\vec{x}} \left[ \omega_{\vec{k}} \hat{\phi}(\vec{x}) + i \hat{\pi}(\vec{x}) \right],</span></p>
+<p>and in the <span class="math inline">|\phi\rangle</span> representation:</p>
+<p><span class="math display">a(\vec{k}) = \int d^3 x\, e^{-i\vec{k}\cdot\vec{x}} \left[ \omega_{\vec{k}} \phi(\vec{x}) + \frac{\delta}{\delta \phi(\vec{x})} \right],</span></p>
+<p><span class="math display">a^\dagger(\vec{k}) = \int d^3 x\, e^{+i\vec{k}\cdot\vec{x}} \left[ \omega_{\vec{k}} \phi(\vec{x}) - \frac{\delta}{\delta \phi(\vec{x})} \right].</span></p>
+<p>Notice the anti-Hermitian nature of <span class="math inline">\frac{\delta}{\delta\phi(\vec{x})}</span>.</p>
+</section>
+<section id="vacuum-state-and-one-particle-state" class="level2">
+<h2 class="anchored" data-anchor-id="vacuum-state-and-one-particle-state">Vacuum State and One-Particle State</h2>
+<p>The vacuum state <span class="math inline">\Phi_0[\phi]</span> satisfies:</p>
+<p><span class="math display">a(\vec{k}) \Phi_0[\phi] = 0 \quad \text{for all } \vec{k},</span></p>
+<p><span class="math display">\int d^3 x\, e^{-i\vec{k}\cdot\vec{x}} \left[ \omega_{\vec{k}} \phi(\vec{x}) + \frac{\delta}{\delta \phi(\vec{x})} \right] \Phi_0[\phi] = 0,</span></p>
+<p><span class="math display">\int d^3 x\, e^{-i\vec{k}\cdot\vec{x}} \frac{\delta}{\delta \phi(\vec{x})} \Phi_0[\phi] = - \int d^3 x\, e^{-i\vec{k}\cdot\vec{x}} \omega_{\vec{k}} \phi(\vec{x}) \Phi_0[\phi].</span></p>
+<p>Applying <span class="math inline">\int \frac{d^3 k}{(2\pi)^3} e^{+i\vec{k}\cdot\vec{y}}</span> to both sides:</p>
+<p><span class="math display">\int \frac{d^3 k}{(2\pi)^3} \int d^3 x\, e^{-i\vec{k}\cdot(\vec{x}-\vec{y})} \frac{\delta}{\delta \phi(\vec{x})} \Phi_0[\phi] = - \int \frac{d^3 k}{(2\pi)^3} \int d^3 x\, \omega_{\vec{k}} e^{-i\vec{k}\cdot(\vec{x}-\vec{y})} \phi(\vec{x}) \Phi_0[\phi],</span></p>
+<p><span class="math display">\int d^3 x\, \delta^3(\vec{x}-\vec{y}) \frac{\delta}{\delta \phi(\vec{x})} \Phi_0[\phi] = - \int d^3 x \left( \int \frac{d^3 k}{(2\pi)^3} \omega_{\vec{k}} e^{-i\vec{k}\cdot(\vec{x}-\vec{y})} \right) \phi(\vec{x}) \Phi_0[\phi].</span></p>
+<p>Define</p>
+<p><span class="math display">K(\vec{x}-\vec{y}) = \int \frac{d^3 k}{(2\pi)^3} \omega_{\vec{k}} e^{-i\vec{k}\cdot(\vec{x}-\vec{y})}.</span></p>
+<p>Then:</p>
+<p><span class="math display">\frac{\delta}{\delta \phi(\vec{y})} \Phi_0[\phi] = - \int d^3 x\, K(\vec{x}-\vec{y}) \phi(\vec{x}) \Phi_0[\phi].</span></p>
+<p>One should remind oneself that <span class="math inline">\phi</span> is analogous to <span class="math inline">\vec{x}</span> in <span class="math inline">(\cdots)f(\vec{x})=0</span>, so <span class="math inline">\Phi_0[\phi]</span> is a functional of a predetermined <span class="math inline">\phi(\vec{x})</span> and does not depend on the dummy integration variable <span class="math inline">\vec{x}</span> inside <span class="math inline">\int d^3 x</span>. Thus:</p>
+<p><span class="math display">\frac{1}{\Phi_0[\phi]} \frac{\delta \Phi_0[\phi]}{\delta \phi(\vec{y})} = - \int d^3 x\, K(\vec{x}-\vec{y}) \phi(\vec{x}),</span></p>
+<p><span class="math display">\frac{\delta \ln \Phi_0[\phi]}{\delta \phi(\vec{y})} = - \int d^3 x\, K(\vec{x}-\vec{y}) \phi(\vec{x}),</span></p>
+<p><span class="math display">\ln \Phi_0[\phi] = -\frac{1}{2} \int d^3 x\, d^3 y\, \phi(\vec{x}) K(\vec{x}-\vec{y}) \phi(\vec{y}) + \text{const.},</span></p>
+<p><span class="math display">\Phi_0[\phi] = N \exp\left\{ -\frac{1}{2} \int d^3 x\, d^3 y\, \phi(\vec{x}) K(\vec{x}-\vec{y}) \phi(\vec{y}) \right\}.</span></p>
+<p>Let <span class="math inline">\phi(\vec{x}) = \int \frac{d^3 p}{(2\pi)^3} \tilde{\phi}(\vec{p}) e^{-i\vec{p}\cdot\vec{x}}</span> (so that <span class="math inline">\tilde{\phi}(\vec{p}) = \int d^3 x\, e^{+i\vec{p}\cdot\vec{x}} \phi(\vec{x})</span>). Then in momentum space:</p>
+<p><span class="math display">\Phi_0[\phi] = N \exp\left\{ -\frac{1}{2} \int \frac{d^3 p}{(2\pi)^3} \omega_{\vec{p}} |\tilde{\phi}(\vec{p})|^2 \right\}.</span></p>
+<p>For a one-particle state, we have:</p>
+<p><span class="math display">\Phi_{\vec{k}_1}[\phi] = a^\dagger(\vec{k}_1) \Phi_0[\phi] = \int d^3 x\, e^{+i\vec{k}_1\cdot\vec{x}} \left[ \omega_{\vec{k}_1} \phi(\vec{x}) - \frac{\delta}{\delta \phi(\vec{x})} \right] \Phi_0[\phi].</span></p>
+<p>The second term is simply:</p>
+<p><span class="math display">-\int d^3 x\, e^{+i\vec{k}_1\cdot\vec{x}} \frac{\delta}{\delta \phi(\vec{x})} \Phi_0[\phi] = \int d^3 x\, e^{+i\vec{k}_1\cdot\vec{x}} \omega_{\vec{k}_1} \phi(\vec{x}) \Phi_0[\phi],</span></p>
+<p>which is equal to the first term. Therefore:</p>
+<p><span class="math display">\Phi_{\vec{k}_1}[\phi] = 2 \int d^3 x\, e^{+i\vec{k}_1\cdot\vec{x}} \omega_{\vec{k}_1} \left( \int \frac{d^3 p}{(2\pi)^3} \tilde{\phi}(\vec{p}) e^{-i\vec{p}\cdot\vec{x}} \right) \Phi_0[\phi] = 2\omega_{\vec{k}_1} \tilde{\phi}(\vec{k}_1) \Phi_0[\phi].</span></p>
+</section>
+<section id="matrix-element-langle-0-hatphivecx-vecp-rangle" class="level2">
+<h2 class="anchored" data-anchor-id="matrix-element-langle-0-hatphivecx-vecp-rangle">Matrix Element <span class="math inline">\langle 0 | \hat{\phi}(\vec{x}) | \vec{p} \rangle</span></h2>
+<p>If we use this to calculate the matrix element, first consider <span class="math inline">\langle 0 | \hat{\phi}(\vec{x}) | \vec{p} \rangle</span>, which is:</p>
+<p><span class="math display">\begin{aligned}
+\langle 0 | \hat{\phi}(\vec{x}) | \vec{p} \rangle &amp;= \int \mathcal{D}\phi\, \Phi_0^*[\phi]\, \phi(\vec{x})\, \Phi_{\vec{p}}[\phi] \\
+&amp;= \int \mathcal{D}\phi\, \tilde{\phi}(\vec{p})\, 2\omega_{\vec{p}}\, \phi(\vec{x}) |\Phi_0[\phi]|^2 \\
+&amp;= \int \mathcal{D}\phi \int d^3 y\, e^{+i\vec{p}\cdot\vec{y}}\, 2\omega_{\vec{p}}\, \phi(\vec{y}) \phi(\vec{x}) |\Phi_0[\phi]|^2 \\
+&amp;= N^2 \int d^3 y\, e^{+i\vec{p}\cdot\vec{y}}\, 2\omega_{\vec{p}} \int \mathcal{D}\phi\, \phi(\vec{y}) \phi(\vec{x}) \exp\left\{ - \int d^3 a\, d^3 b\, \phi(\vec{a}) K(\vec{a}-\vec{b}) \phi(\vec{b}) \right\}.
+\end{aligned}</span></p>
+<p>Focusing on the integral</p>
+<p><span class="math display">I = N^2 \int \mathcal{D}\phi\, \phi(\vec{x}) \phi(\vec{y}) \exp\left\{ - \int d^3 a\, d^3 b\, \phi(\vec{a}) K(\vec{a}-\vec{b}) \phi(\vec{b}) \right\},</span></p>
+<p>which is surprisingly similar to the propagator integral, we can use a similar technique. Define the generating functional <span class="math inline">Z[J]</span>:</p>
+<p><span class="math display">Z[J] = N^2 \int \mathcal{D}\phi \exp\left\{ - \int d^3 a\, d^3 b\, \phi(\vec{a}) K(\vec{a}-\vec{b}) \phi(\vec{b}) + \int d^3 a\, \phi(\vec{a}) J(\vec{a}) \right\},</span></p>
+<p>and let <span class="math inline">K^{-1}(\vec{a}-\vec{b})</span> satisfy <span class="math inline">\int d^3 c\, K(\vec{a}-\vec{c}) K^{-1}(\vec{c}-\vec{b}) = \delta^3(\vec{a}-\vec{b})</span>. Then, completing the square:</p>
+<p><span class="math display">\begin{aligned}
+Z[J] &amp;= N^2 \int \mathcal{D}\phi \exp\left\{ - \int d^3 a\, d^3 b\, \phi(\vec{a}) K(\vec{a}-\vec{b}) \phi(\vec{b}) + \int d^3 a\, d^3 b\, d^3 c\, \phi(\vec{a}) K(\vec{a}-\vec{b}) K^{-1}(\vec{b}-\vec{c}) J(\vec{c}) \right\} \\
+&amp;= N^2 \int \mathcal{D}\phi \exp\left\{ - \int d^3 a\, d^3 b \left( \phi(\vec{a}) - \frac{1}{2} \int d^3 c_1\, K^{-1}(\vec{a}-\vec{c}_1) J(\vec{c}_1) \right) K(\vec{a}-\vec{b}) \left( \phi(\vec{b}) - \frac{1}{2} \int d^3 c_2\, K^{-1}(\vec{b}-\vec{c}_2) J(\vec{c}_2) \right) \right. \\
+&amp;\qquad\qquad\qquad\quad \left. + \frac{1}{4} \int d^3 c_1\, d^3 c_2\, J(\vec{c}_1) K^{-1}(\vec{c}_1-\vec{c}_2) J(\vec{c}_2) \right\} \\
+&amp;= Z[0] \exp\left\{ \frac{1}{4} \int d^3 a\, d^3 b\, J(\vec{a}) K^{-1}(\vec{a}-\vec{b}) J(\vec{b}) \right\}.
+\end{aligned}</span></p>
+<p>Using the vacuum normalization <span class="math inline">Z[0] = \langle 0 | 0 \rangle = 1</span> (and the symmetry of <span class="math inline">K^{-1}</span>), we obtain:</p>
+<p><span class="math display">I = \left. \frac{\delta}{\delta J(\vec{x})} \frac{\delta}{\delta J(\vec{y})} Z[J] \right|_{J=0} = \frac{1}{Z[0]} \left. \frac{\delta}{\delta J(\vec{x})} \frac{\delta}{\delta J(\vec{y})} Z[J] \right|_{J=0} = \frac{1}{2} K^{-1}(\vec{x}-\vec{y}).</span></p>
+<p>From</p>
+<p><span class="math display">\int d^3 c \left( \int \frac{d^3 k}{(2\pi)^3} \omega_{\vec{k}} e^{-i\vec{k}\cdot(\vec{a}-\vec{c})} \right) K^{-1}(\vec{c}-\vec{b}) = \delta^3(\vec{a}-\vec{b}),</span></p>
+<p>one obtains:</p>
+<p><span class="math display">K^{-1}(\vec{a}-\vec{b}) = \int \frac{d^3 k}{(2\pi)^3} \frac{1}{\omega_{\vec{k}}} e^{+i\vec{k}\cdot(\vec{a}-\vec{b})}.</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\begin{aligned}
+\langle 0 | \hat{\phi}(\vec{x}) | \vec{p} \rangle &amp;= \int d^3 y\, e^{+i\vec{p}\cdot\vec{y}} \cdot 2\omega_{\vec{p}} \cdot \frac{1}{2} \int \frac{d^3 k}{(2\pi)^3} \frac{1}{\omega_{\vec{k}}} e^{+i\vec{k}\cdot(\vec{x}-\vec{y})} \\
+&amp;= \int \frac{d^3 k}{(2\pi)^3} \frac{\omega_{\vec{p}}}{\omega_{\vec{k}}} e^{+i\vec{k}\cdot\vec{x}} \int d^3 y\, e^{i(\vec{p}-\vec{k})\cdot\vec{y}} \\
+&amp;= e^{+i\vec{p}\cdot\vec{x}}.
+\end{aligned}</span></p>
+</section>
+</section>
+<section id="to-2-scattering-in-phi4-theory" class="level1">
+<h1><span class="math inline">2 \to 2</span> Scattering in <span class="math inline">\phi^4</span> Theory</h1>
+<section id="two-particle-states" class="level2">
+<h2 class="anchored" data-anchor-id="two-particle-states">Two-Particle States</h2>
+<p>It seems completely unnecessary to do the calculation this way; one can obtain the result in seconds using the commutator of the operators. Next, let us consider a scattering process. Working out the two-particle states:</p>
+<p><span class="math display">\begin{aligned}
+\Phi_{\vec{k}_1 \vec{k}_2}[\phi] &amp;= a^\dagger(\vec{k}_1) a^\dagger(\vec{k}_2) \Phi_0[\phi] \\
+&amp;= \int d^3 x\, e^{+i\vec{k}_1\cdot\vec{x}} \left[ \omega_{\vec{k}_1} \phi(\vec{x}) - \frac{\delta}{\delta\phi(\vec{x})} \right] \left[ 2\omega_{\vec{k}_2} \tilde{\phi}(\vec{k}_2) \Phi_0[\phi] \right] \\
+&amp;= 2\omega_{\vec{k}_2} \tilde{\phi}(\vec{k}_2) a^\dagger(\vec{k}_1) \Phi_0[\phi] - \int d^3 x\, e^{+i\vec{k}_1\cdot\vec{x}} \Phi_0[\phi]\, 2\omega_{\vec{k}_2} \left( \frac{\delta \tilde{\phi}(\vec{k}_2)}{\delta\phi(\vec{x})} \right) \\
+&amp;= 2\omega_{\vec{k}_1} \cdot 2\omega_{\vec{k}_2} \tilde{\phi}(\vec{k}_1) \tilde{\phi}(\vec{k}_2) \Phi_0[\phi] - \int d^3 x\, e^{+i\vec{k}_1\cdot\vec{x}} \Phi_0[\phi]\, 2\omega_{\vec{k}_2} \left( \frac{\delta \tilde{\phi}(\vec{k}_2)}{\delta\phi(\vec{x})} \right).
+\end{aligned}</span></p>
+<p>One can calculate the functional derivative:</p>
+<p><span class="math display">\frac{\delta \tilde{\phi}(\vec{k})}{\delta\phi(\vec{x})} = \frac{\delta}{\delta\phi(\vec{x})} \int d^3 y\, e^{+i\vec{k}\cdot\vec{y}} \phi(\vec{y}) = e^{+i\vec{k}\cdot\vec{x}}.</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\Phi_{\vec{k}_1 \vec{k}_2}[\phi] = \left[ 4\omega_{\vec{k}_1}\omega_{\vec{k}_2} \tilde{\phi}(\vec{k}_1)\tilde{\phi}(\vec{k}_2) - 2\omega_{\vec{k}_2} (2\pi)^3 \delta^3(\vec{k}_1 + \vec{k}_2) \right] \Phi_0[\phi].</span></p>
+<p>Because <span class="math inline">\langle 0 | \tilde{\phi}(\vec{k}_1)\tilde{\phi}(\vec{k}_2) | 0 \rangle = \frac{1}{2\omega_{\vec{k}_2}}(2\pi)^3\delta^3(\vec{k}_1+\vec{k}_2)</span>, the second term ensures <span class="math inline">\langle 0 | \vec{k}_1 \vec{k}_2 \rangle = 0</span>.</p>
+<p>Now let us calculate the <span class="math inline">2 \to 2</span> scattering matrix element over the time interval from <span class="math inline">-T</span> to <span class="math inline">+T</span> (taking <span class="math inline">T \to \infty</span> at the end):</p>
+<p><span class="math display">\langle \vec{p}_1 \vec{p}_2 | e^{-i H (2T)} | \vec{k}_1 \vec{k}_2 \rangle.</span></p>
+<p>Here we introduce an interaction term in the Lagrangian, namely the <span class="math inline">\phi^4</span> interaction:</p>
+<p><span class="math display">\mathcal{L} = \mathcal{L}_0 + \mathcal{L}_I, \qquad \mathcal{L}_0 = \frac{1}{2}\partial_\mu \phi \partial^\mu \phi - \frac{1}{2}m^2\phi^2, \qquad \mathcal{L}_I = -\frac{\lambda}{4!}\phi^4.</span></p>
+<p>Then the matrix element is:</p>
+<p><span class="math display">\int \mathcal{D}\phi_i \int \mathcal{D}\phi_f\, \Phi_{\vec{k}_1 \vec{k}_2}[\phi_i]\, \Phi_{\vec{p}_1 \vec{p}_2}^*[\phi_f] \int_{\phi(-T,\vec{x})=\phi_i(\vec{x})}^{\phi(+T,\vec{x})=\phi_f(\vec{x})} \mathcal{D}\phi\, \exp\left\{ +i \left( S_0[\phi] + S_I[\phi] \right) \right\}.</span></p>
+<p>We expand <span class="math inline">\exp\{+i S_I[\phi]\}</span> to first order in <span class="math inline">\lambda</span>, which gives <span class="math inline">1 - i \frac{\lambda}{4!} \int d^4 x\, \phi^4(x)</span>, and omit the <span class="math inline">1</span> term (which corresponds to no interaction).</p>
+</section>
+<section id="connected-amplitude" class="level2">
+<h2 class="anchored" data-anchor-id="connected-amplitude">Connected Amplitude</h2>
+<p>Expanding the product <span class="math inline">\Phi_{\vec{k}_1 \vec{k}_2}[\phi_i] \Phi_{\vec{p}_1 \vec{p}_2}^*[\phi_f]</span> gives four terms:</p>
+<ul>
+<li><p><strong>Term <span class="math inline">\text{I}</span></strong>: <span class="math display">\begin{aligned}
+\text{I} &amp;= \int \mathcal{D}\phi_i \mathcal{D}\phi_f\, (2\pi)^6 4\omega_{\vec{k}_1}\omega_{\vec{p}_1} \delta^3(\vec{k}_1+\vec{k}_2) \delta^3(\vec{p}_1+\vec{p}_2)\, \Phi_0[\phi_i]\Phi_0^*[\phi_f] \int \mathcal{D}\phi \left( -i\frac{\lambda}{4!} \int d^4 z\, \phi^4(z) \right) e^{i S_0[\phi]} \\
+&amp;= (2\pi)^6 4\omega_{\vec{k}_1}\omega_{\vec{p}_1} \delta^3(\vec{k}_1+\vec{k}_2) \delta^3(\vec{p}_1+\vec{p}_2)\, \langle 0 | T \left\{ -i\frac{\lambda}{4!} \int d^4 z\, \hat{\phi}^4(z) \right\} | 0 \rangle \\
+&amp;= (2\pi)^6 4\omega_{\vec{k}_1}\omega_{\vec{p}_1} \delta^3(\vec{k}_1+\vec{k}_2) \delta^3(\vec{p}_1+\vec{p}_2) \left( -i\frac{\lambda}{8} \int d^4 z\, \big(D_F(z-z)\big)^2 \right).
+\end{aligned}</span></p></li>
+<li><p><strong>Term <span class="math inline">\text{II}</span></strong>: <span class="math display">\begin{aligned}
+\text{II} &amp;= \int \mathcal{D}\phi_i \mathcal{D}\phi_f\, 16\omega_{\vec{k}_1}\omega_{\vec{k}_2}\omega_{\vec{p}_1}\omega_{\vec{p}_2}\, \tilde{\phi}_i(\vec{k}_1)\tilde{\phi}_i(\vec{k}_2)\tilde{\phi}_f^*(\vec{p}_1)\tilde{\phi}_f^*(\vec{p}_2)\, \Phi_0[\phi_i]\Phi_0^*[\phi_f] \int \mathcal{D}\phi \left( -i\frac{\lambda}{4!} \int d^4 z\, \phi^4(z) \right) e^{i S_0[\phi]} \\
+&amp;= 16\omega_{\vec{k}_1}\omega_{\vec{k}_2}\omega_{\vec{p}_1}\omega_{\vec{p}_2} \int d^3 x_1\, d^3 x_2\, d^3 y_1\, d^3 y_2\, e^{+i\vec{k}_1\cdot\vec{x}_1 + i\vec{k}_2\cdot\vec{x}_2 - i\vec{p}_1\cdot\vec{y}_1 - i\vec{p}_2\cdot\vec{y}_2} \\
+&amp;\quad \times \int \mathcal{D}\phi_i \mathcal{D}\phi_f\, \Phi_0[\phi_i]\Phi_0^*[\phi_f] \int \mathcal{D}\phi\, \phi(-T,\vec{x}_1)\phi(-T,\vec{x}_2)\phi(+T,\vec{y}_1)\phi(+T,\vec{y}_2) \left( -i\frac{\lambda}{4!} \int d^4 z\, \phi^4(z) \right) e^{i S_0[\phi]}.
+\end{aligned}</span></p></li>
+<li><p><strong>Term <span class="math inline">\text{III}</span></strong>: <span class="math display">\begin{aligned}
+\text{III} &amp;= - (2\pi)^3 2\omega_{\vec{p}_2} \delta^3(\vec{p}_1+\vec{p}_2)\, 4\omega_{\vec{k}_1}\omega_{\vec{k}_2} \int d^3 x_1\, d^3 x_2\, e^{+i\vec{k}_1\cdot\vec{x}_1 + i\vec{k}_2\cdot\vec{x}_2} \\
+&amp;\quad \times \langle 0 | T \left\{ \hat{\phi}(-T,\vec{x}_1)\hat{\phi}(-T,\vec{x}_2) \left(-i\frac{\lambda}{4!} \int d^4 z\, \hat{\phi}^4(z)\right) \right\} | 0 \rangle.
+\end{aligned}</span></p></li>
+<li><p><strong>Term <span class="math inline">\text{IV}</span></strong>: <span class="math display">\begin{aligned}
+\text{IV} &amp;= - (2\pi)^3 2\omega_{\vec{k}_2} \delta^3(\vec{k}_1+\vec{k}_2)\, 4\omega_{\vec{p}_1}\omega_{\vec{p}_2} \int d^3 y_1\, d^3 y_2\, e^{-i\vec{p}_1\cdot\vec{y}_1 - i\vec{p}_2\cdot\vec{y}_2} \\
+&amp;\quad \times \langle 0 | T \left\{ \hat{\phi}(+T,\vec{y}_1)\hat{\phi}(+T,\vec{y}_2) \left(-i\frac{\lambda}{4!} \int d^4 z\, \hat{\phi}^4(z)\right) \right\} | 0 \rangle.
+\end{aligned}</span></p></li>
+</ul>
+<p>Applying Wick’s theorem to the correlator in Term <span class="math inline">\text{II}</span>, where <span class="math inline">x_i = (-T, \vec{x}_i)</span> and <span class="math inline">y_i = (+T, \vec{y}_i)</span>:</p>
+<p><span class="math display">\begin{aligned}
+&amp;\langle 0 | T \left\{ \hat{\phi}(x_1)\hat{\phi}(x_2)\hat{\phi}(y_1)\hat{\phi}(y_2) \left(-i\frac{\lambda}{4!} \int d^4 z\, \hat{\phi}^4(z)\right) \right\} | 0 \rangle \\
+&amp;\quad = -i\lambda \int d^4 z\, \bigg[ D_F(z-x_1) D_F(z-x_2) D_F(y_1-z) D_F(y_2-z) \\
+&amp;\qquad + \frac{1}{2} D_F(x_1-x_2) D_F(y_1-z) D_F(y_2-z) D_F(z-z) \\
+&amp;\qquad + \frac{1}{2} D_F(x_1-z) D_F(x_2-z) D_F(y_1-y_2) D_F(z-z) \\
+&amp;\qquad + \frac{1}{8} \Big( D_F(x_1-x_2) D_F(y_1-y_2) + D_F(x_1-y_1) D_F(x_2-y_2) + D_F(x_1-y_2) D_F(x_2-y_1) \Big) \big(D_F(z-z)\big)^2 \bigg],
+\end{aligned}</span></p>
+<p>where the Feynman propagator is</p>
+<p><span class="math display">D_F(x-y) = \int \frac{d^4 l}{(2\pi)^4} \frac{i}{l^2 - m^2 + i\varepsilon} e^{-i l \cdot (x-y)}.</span></p>
+<p>Focusing on the connected term in <span class="math inline">\text{II}</span>, the spatial integrals together with the propagators give:</p>
+<p><span class="math display">\begin{aligned}
+\text{II}_{\text{conn}} &amp;= 16\omega_{\vec{k}_1}\omega_{\vec{k}_2}\omega_{\vec{p}_1}\omega_{\vec{p}_2} (-i\lambda) \int d^4 z \int d^3 x_1\, d^3 x_2\, d^3 y_1\, d^3 y_2\, e^{+i\vec{k}_1\cdot\vec{x}_1 + i\vec{k}_2\cdot\vec{x}_2 - i\vec{p}_1\cdot\vec{y}_1 - i\vec{p}_2\cdot\vec{y}_2} \\
+&amp;\quad \times \int \frac{d^4 l_1}{(2\pi)^4} \frac{d^4 l_2}{(2\pi)^4} \frac{d^4 l_3}{(2\pi)^4} \frac{d^4 l_4}{(2\pi)^4} \frac{(+i)^4}{\prod_{j=1}^4 (l_j^2 - m^2 + i\varepsilon)} e^{-i(l_1+l_2-l_3-l_4)\cdot z} e^{+i l_1\cdot x_1 + i l_2\cdot x_2 - i l_3\cdot y_1 - i l_4\cdot y_2}.
+\end{aligned}</span></p>
+<p>Using <span class="math inline">l\cdot x = l^0 x^0 - \vec{l}\cdot\vec{x}</span>, the spatial integrals yield:</p>
+<p><span class="math display">(2\pi)^{12} \delta^3(\vec{l}_1 - \vec{k}_1) \delta^3(\vec{l}_2 - \vec{k}_2) \delta^3(\vec{l}_3 - \vec{p}_1) \delta^3(\vec{l}_4 - \vec{p}_2).</span></p>
+<p>Evaluating the <span class="math inline">l_j^0</span> contour integrals (since <span class="math inline">z^0 + T &gt; 0</span> and <span class="math inline">T - z^0 &gt; 0</span>, closing in the lower half-plane picks up <span class="math inline">l_j^0 = +\omega_j - i\varepsilon</span>, giving <span class="math inline">\frac{1}{2\omega_j} e^{-i\omega_j T}</span> for each leg):</p>
+<p><span class="math display">\begin{aligned}
+\text{II}_{\text{conn}} &amp;= -i\lambda\, e^{-i T(\omega_{\vec{k}_1}+\omega_{\vec{k}_2}) - i T(\omega_{\vec{p}_1}+\omega_{\vec{p}_2})} \int d^4 z\, e^{+i(p_1 + p_2 - k_1 - k_2)\cdot z} \\
+&amp;= -i\lambda\, (2\pi)^4 \delta^4(p_1 + p_2 - k_1 - k_2)\, e^{-i (2T) E} \qquad (\text{as } T \to \infty),
+\end{aligned}</span></p>
+<p>where <span class="math inline">p_i = (\omega_{\vec{p}_i}, \vec{p}_i)</span>, <span class="math inline">k_i = (\omega_{\vec{k}_i}, \vec{k}_i)</span>, and <span class="math inline">E = \omega_{\vec{k}_1}+\omega_{\vec{k}_2} = \omega_{\vec{p}_1}+\omega_{\vec{p}_2}</span>. Factoring out the free Schrödinger time-evolution phase <span class="math inline">e^{-i(2T)E}</span> to pass to the <span class="math inline">S</span>-matrix gives:</p>
+<p><span class="math display">i\mathcal{M} = -i\lambda,</span></p>
+<p>which is exactly the right answer.</p>
+</section>
+<section id="cancellation-of-the-disconnected-terms" class="level2">
+<h2 class="anchored" data-anchor-id="cancellation-of-the-disconnected-terms">Cancellation of the Disconnected Terms</h2>
+<p>To see this more clearly, examine the term with <span class="math inline">\frac{1}{2} D_F(x_1-x_2) D_F(y_1-z) D_F(y_2-z) D_F(z-z)</span>. This term in <span class="math inline">\text{II}</span> is:</p>
+<p><span class="math display">\begin{aligned}
+\text{II}_{x_1-x_2, \text{conn-to-}z} &amp;= -i\lambda \cdot \frac{1}{2} \cdot 16\omega_{\vec{k}_1}\omega_{\vec{k}_2}\omega_{\vec{p}_1}\omega_{\vec{p}_2} \int d^3 x_1\, d^3 x_2\, d^3 y_1\, d^3 y_2\, e^{+i\vec{k}_1\cdot\vec{x}_1 + i\vec{k}_2\cdot\vec{x}_2 - i\vec{p}_1\cdot\vec{y}_1 - i\vec{p}_2\cdot\vec{y}_2} \\
+&amp;\quad \times \int d^4 z \int \frac{d^4 l_1}{(2\pi)^4} \frac{d^4 l_2}{(2\pi)^4} \frac{d^4 l_3}{(2\pi)^4} \frac{d^4 l_4}{(2\pi)^4} \frac{(+i)^4}{\prod_{j=1}^4 (l_j^2 - m^2 + i\varepsilon)} e^{-i l_1\cdot(x_1-x_2)} e^{-i l_2\cdot(y_1-z)} e^{-i l_3\cdot(y_2-z)}.
+\end{aligned}</span></p>
+<p>For the <span class="math inline">x_1, x_2</span> integral at equal time <span class="math inline">x_1^0 = x_2^0 = -T</span>:</p>
+<p><span class="math display">\int \frac{d^4 l_1}{(2\pi)^4} \frac{i}{l_1^2 - m^2 + i\varepsilon} e^{-i l_1\cdot(x_1-x_2)} = \int \frac{d^3 l_1}{(2\pi)^3} \frac{1}{2\omega_{\vec{l}_1}} e^{+i\vec{l}_1\cdot(\vec{x}_1-\vec{x}_2)},</span></p>
+<p>and therefore:</p>
+<p><span class="math display">\int d^3 x_1\, d^3 x_2\, 4\omega_{\vec{k}_1}\omega_{\vec{k}_2} e^{+i\vec{k}_1\cdot\vec{x}_1 + i\vec{k}_2\cdot\vec{x}_2} D_F(x_1-x_2) = 2\omega_{\vec{k}_1} (2\pi)^3 \delta^3(\vec{k}_1 + \vec{k}_2).</span></p>
+<p>Thus:</p>
+<p><span class="math display">\begin{aligned}
+\text{II}_{x_1-x_2, \text{conn-to-}z} &amp;= + (2\pi)^3 2\omega_{\vec{k}_1} \delta^3(\vec{k}_1 + \vec{k}_2)\, 4\omega_{\vec{p}_1}\omega_{\vec{p}_2} \int d^3 y_1\, d^3 y_2\, e^{-i\vec{p}_1\cdot\vec{y}_1 - i\vec{p}_2\cdot\vec{y}_2} \\
+&amp;\quad \times \left( -i\frac{\lambda}{2} \int d^4 z\, D_F(y_1-z) D_F(y_2-z) D_F(z-z) \right) \\
+&amp;= - \text{IV}_{(y_1-z)(y_2-z)(z-z)}.
+\end{aligned}</span></p>
+<p>Similarly, the <span class="math inline">\frac{1}{2} D_F(x_1-z)D_F(x_2-z)D_F(y_1-y_2)D_F(z-z)</span> term cancels with <span class="math inline">\text{III}</span>:</p>
+<p><span class="math display">\text{II}_{y_1-y_2, \text{conn-to-}z} = - \text{III}_{(x_1-z)(x_2-z)(z-z)}.</span></p>
+<p>Furthermore, the <span class="math inline">(x_1-x_2)(y_1-y_2)(z-z)^2</span> term in <span class="math inline">\text{II}</span> combines with <span class="math inline">\text{I}</span> and the <span class="math inline">(z-z)^2</span> pieces of <span class="math inline">\text{III}</span> and <span class="math inline">\text{IV}</span> to cancel identically:</p>
+<p><span class="math display">\text{I} + \text{II}_{(x_1-x_2)(y_1-y_2)(z-z)^2} + \text{III}_{(x_1-x_2)(z-z)^2} + \text{IV}_{(y_1-y_2)(z-z)^2} = (+1 + 1 - 1 - 1)\, (\cdots) = 0.</span></p>
+<p>Finally, the remaining two disconnected pieces in <span class="math inline">\text{II}</span>, proportional to <span class="math inline">\left[ D_F(x_1-y_1)D_F(x_2-y_2) + D_F(x_1-y_2)D_F(x_2-y_1) \right] \big(D_F(z-z)\big)^2</span>, are simply the <span class="math inline">O(\lambda)</span> vacuum-bubble corrections to the non-interacting forward propagation; they factorize into the overall vacuum normalization <span class="math inline">\langle 0 | e^{-i H (2T)} | 0 \rangle</span> and do not contribute to the connected scattering amplitude <span class="math inline">i\mathcal{M}</span>.</p>
+</section>
+</section>
+<section id="conclusion" class="level1">
+<h1>Conclusion</h1>
+<p>Calculating the S-matrix directly using path integrals requires one to solve for the exact wave functional first, which adds some extra work. However, when calculating the S-matrix, the perturbative expansion does not involve the hassle of working in the interaction picture with time-ordering operators; instead, it turns out to be as easy as doing a Taylor expansion of an exponential.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/blog\.zhaose\.cyou");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
