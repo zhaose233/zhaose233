@@ -212,6 +212,7 @@ $$\begin{aligned}
 &\quad = -i\lambda \int d^4 z\, \bigg[ D_F(z-x_1) D_F(z-x_2) D_F(y_1-z) D_F(y_2-z) \\
 &\qquad + \frac{1}{2} D_F(x_1-x_2) D_F(y_1-z) D_F(y_2-z) D_F(z-z) \\
 &\qquad + \frac{1}{2} D_F(x_1-z) D_F(x_2-z) D_F(y_1-y_2) D_F(z-z) \\
+&\qquad + \frac{1}{2} \Big( D_F(x_1-z) D_F(y_1-z) D_F(x_2-y_2) D_F(z-z) + ... \Big) \\
 &\qquad + \frac{1}{8} \Big( D_F(x_1-x_2) D_F(y_1-y_2) + D_F(x_1-y_1) D_F(x_2-y_2) + D_F(x_1-y_2) D_F(x_2-y_1) \Big) \big(D_F(z-z)\big)^2 \bigg],
 \end{aligned}$$
 
@@ -245,7 +246,9 @@ which is exactly the right answer.
 
 ## Cancellation of the Disconnected Terms
 
-To see this more clearly, examine the term with $\frac{1}{2} D_F(x_1-x_2) D_F(y_1-z) D_F(y_2-z) D_F(z-z)$. This term in $\text{II}$ is:
+For simplicity, we will omit the self-energy scattering terms involving contractions like $D_F(x_1-z) D_F(y_1-z) D_F(x_2-y_2) D_F(z-z)$.
+
+To see the cancellation more clearly, examine the term with $\frac{1}{2} D_F(x_1-x_2) D_F(y_1-z) D_F(y_2-z) D_F(z-z)$. This term in $\text{II}$ is:
 
 $$\begin{aligned}
 \text{II}_{x_1-x_2, \text{conn-to-}z} &= -i\lambda \cdot \frac{1}{2} \cdot 16\omega_{\vec{k}_1}\omega_{\vec{k}_2}\omega_{\vec{p}_1}\omega_{\vec{p}_2} \int d^3 x_1\, d^3 x_2\, d^3 y_1\, d^3 y_2\, e^{+i\vec{k}_1\cdot\vec{x}_1 + i\vec{k}_2\cdot\vec{x}_2 - i\vec{p}_1\cdot\vec{y}_1 - i\vec{p}_2\cdot\vec{y}_2} \\
